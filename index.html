@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Duygularını Keşfet — Dijital Anket</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1: linear-gradient(135deg,#fff7f0,#eef8ff);
+    --card: #ffffff;
+    --accent: #ff6b8a;
+    --accent2: #6b5bff;
+    --muted: #6b7280;
+    --radius: 16px;
+  }
+  *{box-sizing:border-box;font-family:'Poppins',sans-serif}
+  body{
+    margin:0;
+    background:var(--bg1);
+    color:#111827;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    background:linear-gradient(90deg,var(--accent2),#ff7bb0);
+    color:white;
+    padding:36px 20px;
+    text-align:center;
+    border-bottom-left-radius:40px;
+    border-bottom-right-radius:40px;
+    box-shadow:0 6px 18px rgba(107,91,255,0.12);
+  }
+  header h1{margin:0;font-size:1.9rem;letter-spacing:0.2px}
+  header p{margin:8px 0 0;font-weight:300;opacity:0.95}
+
+  .wrap{max-width:1000px;margin:30px auto;padding:22px}
+  .card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:26px;
+    box-shadow:0 10px 30px rgba(15,23,42,0.06);
+  }
+  .intro{
+    display:flex;gap:18px;align-items:center;margin-bottom:18px;
+  }
+  .intro .badge{
+    min-width:72px;height:72px;border-radius:12px;
+    background:linear-gradient(135deg,#ffd7e0,#a9a1ff);
+    display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:1.25rem;
+    box-shadow:0 6px 18px rgba(107,91,255,0.12);
+  }
+  .intro .text h2{margin:0;font-size:1.25rem}
+  .intro .text p{margin:6px 0 0;color:var(--muted);font-size:0.95rem}
+
+  form {margin-top:10px}
+  .emotion {
+    border-radius:12px;
+    padding:14px;
+    margin-bottom:18px;
+    display:block;
+    border-left:8px solid #eee;
+    background:linear-gradient(180deg,rgba(250,250,255,1),rgba(250,250,255,0.9));
+  }
+  .emotion h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:10px}
+  .q{margin:10px 0;font-size:0.98rem}
+  .options{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .opt{
+    background:#f3f4f6;padding:8px 12px;border-radius:10px;border:1px solid transparent;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;font-size:0.95rem;
+  }
+  .opt input{accent-color:var(--accent2)}
+  textarea, input[type="text"]{
+    width:100%;padding:10px;border-radius:10px;border:1px solid #e6e9ef;margin-top:8px;font-family:inherit;
+  }
+  .row{display:flex;gap:12px}
+  .half{flex:1}
+
+  /* colors for each emotion block */
+  .saskinlik{border-left-color:#ffd166}
+  .sakinlik{border-left-color:#8ed1b2}
+  .huzur{border-left-color:#a8d8ff}
+  .uzuntu{border-left-color:#f2a0a0}
+  .ofke{border-left-color:#ff8b8b}
+  .mutluluk{border-left-color:#ffd86b}
+  .korku{border-left-color:#c2b3ff}
+  .guven{border-left-color:#6fe2c4}
+  .kaygi{border-left-color:#ff9fb3}
+
+  .submit-row{display:flex;justify-content:center;margin-top:18px}
+  button.submit{
+    background:linear-gradient(90deg,var(--accent2),#ff7bb0);color:white;border:none;padding:14px 28px;border-radius:12px;font-size:1rem;cursor:pointer;
+    box-shadow:0 8px 20px rgba(107,91,255,0.14);
+  }
+  .note{font-size:0.9rem;color:var(--muted);text-align:center;margin-top:10px}
+
+  /* print */
+  @media print{
+    header{box-shadow:none;border-radius:0}
+    body{background:white}
+    .wrap{margin:0;padding:0}
+    .card{box-shadow:none;border-radius:0;padding:8px}
+    .intro .badge{display:none}
+    button.submit{display:none}
+  }
+
+  /* small screens */
+  @media (max-width:640px){
+    .intro{flex-direction:row}
+    header h1{font-size:1.4rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Duygularını Keşfet — Anket</h1>
+  <p>Her soru, seni daha iyi anlamak ve öğrencilerin duygusal farkındalığını desteklemek için hazırlandı.</p>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <div class="intro">
+      <div class="badge">Anket</div>
+      <div class="text">
+        <h2>9 Duygu: Şaşkınlık • Sakinlik • Huzur • Üzüntü • Öfke • Mutluluk • Korku • Güven • Kaygı</h2>
+        <p>Seçenekleri işaretle, kısa cevaplarını yaz. Bu form hem çoktan seçmeli hem açık uçlu soruları içerir.</p>
+      </div>
+    </div>
+
+
+      <!-- ŞAŞKINLIK -->
+      <section class="emotion saskinlik" aria-labelledby="saskinlik">
+        <h3 id="saskinlik">😲 ŞAŞKINLIK</h3>
+        <div class="q">1) Ani bir sürprizle karşılaştığında genelde ne hissedersin?</div>
+        <div class="options" role="group" aria-label="şaşkınlık-1">
+          <label class="opt"><input type="radio" name="saskinlik_q1" value="Sevinç"> Sevinç</label>
+          <label class="opt"><input type="radio" name="saskinlik_q1" value="Şaşkınlık"> Şaşkınlık</label>
+          <label class="opt"><input type="radio" name="saskinlik_q1" value="Rahatsızlık"> Rahatsızlık</label>
+          <label class="opt"><input type="radio" name="saskinlik_q1" value="Merak"> Merak</label>
+        </div>
+
+        <div class="q">2) Şaşırdığında yüz ifaden ne olur?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="saskinlik_q2" value="Gözlerim açılır"> Gözlerim açılır</label>
+          <label class="opt"><input type="radio" name="saskinlik_q2" value="Gülerim"> Gülerim</label>
+          <label class="opt"><input type="radio" name="saskinlik_q2" value="Sessiz kalırım"> Sessiz kalırım</label>
+          <label class="opt"><input type="radio" name="saskinlik_q2" value="Donakalmış"> Donakalmış gibi</label>
+        </div>
+
+        <div class="q">3) Seni son şaşırtan olayı kısaca yaz.</div>
+        <textarea name="saskinlik_q3" placeholder="Kısa cevap..."></textarea>
+
+        <div class="q">4) Şaşkınlık genelde olumlu mu, olumsuz mu?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="saskinlik_q4" value="Olumlu"> Olumlu</label>
+          <label class="opt"><input type="radio" name="saskinlik_q4" value="Olumsuz"> Olumsuz</label>
+          <label class="opt"><input type="radio" name="saskinlik_q4" value="Duruma göre"> Duruma göre</label>
+        </div>
+      </section>
+
+      <!-- SAKINLIK -->
+      <section class="emotion sakinlik" aria-labelledby="sakinlik">
+        <h3 id="sakinlik">🧘‍♀ SAKİNLİK</h3>
+        <div class="q">5) Kendini en sakin hissettiğin yer hangisi?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="sakinlik_q1" value="Ev"> Ev</label>
+          <label class="opt"><input type="radio" name="sakinlik_q1" value="Doğa"> Doğa</label>
+          <label class="opt"><input type="radio" name="sakinlik_q1" value="Sessiz oda"> Sessiz oda</label>
+          <label class="opt"><input type="radio" name="sakinlik_q1" value="Arkadaşlarla"> Arkadaşlarla</label>
+        </div>
+
+        <div class="q">6) Zor bir durumda sakinleşmek için ne yaparsın? (Kısa yaz)</div>
+        <textarea name="sakinlik_q2" placeholder="Kısa cevap..."></textarea>
+
+        <div class="q">7) Sakin olmak sence güçlü bir özellik mi?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="sakinlik_q3" value="Evet"> Evet</label>
+          <label class="opt"><input type="radio" name="sakinlik_q3" value="Hayır"> Hayır</label>
+          <label class="opt"><input type="radio" name="sakinlik_q3" value="Duruma göre"> Duruma göre</label>
+        </div>
+
+        <div class="q">8) Birini sakinleştirirken hangi yaklaşımı seçersin?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="sakinlik_q4" value="Dinlemek"> Onu dinlerim</label>
+          <label class="opt"><input type="radio" name="sakinlik_q4" value="Konuşmak"> Konuşur, öğüt veririm</label>
+          <label class="opt"><input type="radio" name="sakinlik_q4" value="Müzik"> Müzik öneririm</label>
+          <label class="opt"><input type="radio" name="sakinlik_q4" value="Yalnız bırakırım"> Biraz yalnız bırakırım</label>
+        </div>
+      </section>
+
+      <!-- HUZUR -->
+      <section class="emotion huzur" aria-labelledby="huzur">
+        <h3 id="huzur">🌿 HUZUR</h3>
+        <div class="q">9) Huzuru en çok hangi durumda hissedersin?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="huzur_q1" value="Sabah sessizliği"> Sabah sessizliği</label>
+          <label class="opt"><input type="radio" name="huzur_q1" value="Doğa yürüyüşü"> Doğa yürüyüşü</label>
+          <label class="opt"><input type="radio" name="huzur_q1" value="Sevdiklerimle"> Sevdiklerimle</label>
+          <label class="opt"><input type="radio" name="huzur_q1" value="Kitap okurken"> Kitap okurken</label>
+        </div>
+
+        <div class="q">10) Huzur senin için daha çok ne demek?</div>
+        <input type="text" name="huzur_q2" placeholder="Kısa cevap...">
+
+        <div class="q">11) Huzurunu bozan şeylere nasıl tepki verirsin?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="huzur_q3" value="Uyarırım"> Uyarırım</label>
+          <label class="opt"><input type="radio" name="huzur_q3" value="Kaçarım"> Kaçarım</label>
+          <label class="opt"><input type="radio" name="huzur_q3" value="Konuşurum"> Konuşurum</label>
+          <label class="opt"><input type="radio" name="huzur_q3" value="Kabul ederim"> Kabul ederim</label>
+        </div>
+
+        <div class="q">12) Son huzurlu anını kısaca anlat.</div>
+        <textarea name="huzur_q4" placeholder="Kısa cevap..."></textarea>
+      </section>
+
+      <!-- ÜZÜNTÜ -->
+      <section class="emotion uzuntu" aria-labelledby="uzuntu">
+        <h3 id="uzuntu">💧 ÜZÜNTÜ</h3>
+        <div class="q">13) Üzüntüyü genelde nasıl yaşarsın?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="uzuntu_q1" value="İçime kapanırım"> İçime kapanırım</label>
+          <label class="opt"><input type="radio" name="uzuntu_q1" value="Ağlarım"> Ağlarım</label>
+          <label class="opt"><input type="radio" name="uzuntu_q1" value="Yazıyorum"> Yazarım</label>
+          <label class="opt"><input type="radio" name="uzuntu_q1" value="Konuşurum"> Konuşurum</label>
+        </div>
+
+        <div class="q">14) Üzüldüğünde seni en çok ne rahatlatır?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="uzuntu_q2" value="Sarılamak"> Sarılmak</label>
+          <label class="opt"><input type="radio" name="uzuntu_q2" value="Müzik"> Müzik</label>
+          <label class="opt"><input type="radio" name="uzuntu_q2" value="Yalnız kalmak"> Yalnız kalmak</label>
+          <label class="opt"><input type="radio" name="uzuntu_q2" value="Konuşmak"> Konuşmak</label>
+        </div>
+
+        <div class="q">15) Üzüntünün sana öğrettiği bir şey oldu mu? (Kısa yaz)</div>
+        <textarea name="uzuntu_q3" placeholder="Kısa cevap..."></textarea>
+
+        <div class="q">16) Üzüntülü bir arkadaşına nasıl destek olursun?</div>
+        <input type="text" name="uzuntu_q4" placeholder="Kısa cevap...">
+      </section>
+
+      <!-- ÖFKE -->
+      <section class="emotion ofke" aria-labelledby="ofke">
+        <h3 id="ofke">🔥 ÖFKE</h3>
+        <div class="q">17) Seni en çok ne öfkelendirir?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="ofke_q1" value="Haksızlık"> Haksızlık</label>
+          <label class="opt"><input type="radio" name="ofke_q1" value="Saygısızlık"> Saygısızlık</label>
+          <label class="opt"><input type="radio" name="ofke_q1" value="İhanet"> İhanet</label>
+          <label class="opt"><input type="radio" name="ofke_q1" value="Beklemek"> Beklemek</label>
+        </div>
+
+        <div class="q">18) Öfkelendiğinde ilk tepkin ne olur?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="ofke_q2" value="Bağırırım"> Bağırırım</label>
+          <label class="opt"><input type="radio" name="ofke_q2" value="Sessizleşirim"> Sessizleşirim</label>
+          <label class="opt"><input type="radio" name="ofke_q2" value="Konuşurum"> Konuşurum</label>
+          <label class="opt"><input type="radio" name="ofke_q2" value="Uzaklaşırım"> Uzaklaşırım</label>
+        </div>
+
+        <div class="q">19) Öfkeni yatıştırmak için ne yaparsın? (Kısa yaz)</div>
+        <textarea name="ofke_q3" placeholder="Kısa cevap..."></textarea>
+
+        <div class="q">20) Öfke bazen faydalı mıdır?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="ofke_q4" value="Evet"> Evet</label>
+          <label class="opt"><input type="radio" name="ofke_q4" value="Hayır"> Hayır</label>
+          <label class="opt"><input type="radio" name="ofke_q4" value="Duruma göre"> Duruma göre</label>
+        </div>
+      </section>
+
+      <!-- MUTLULUK -->
+      <section class="emotion mutluluk" aria-labelledby="mutluluk">
+        <h3 id="mutluluk">😊 MUTLULUK</h3>
+        <div class="q">21) Seni en çok ne mutlu eder?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="mutluluk_q1" value="Başarı"> Başarı</label>
+          <label class="opt"><input type="radio" name="mutluluk_q1" value="Aile"> Aile</label>
+          <label class="opt"><input type="radio" name="mutluluk_q1" value="Arkadaşlar"> Arkadaşlar</label>
+          <label class="opt"><input type="radio" name="mutluluk_q1" value="Yardım etmek"> Başkalarına yardım etmek</label>
+        </div>
+
+        <div class="q">22) Mutluluğunu paylaşır mısın?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="mutluluk_q2" value="Evet"> Evet</label>
+          <label class="opt"><input type="radio" name="mutluluk_q2" value="Hayır"> Hayır</label>
+          <label class="opt"><input type="radio" name="mutluluk_q2" value="Bazen"> Bazen</label>
+        </div>
+
+        <div class="q">23) En son içten güldüğün anı kısaca yaz.</div>
+        <textarea name="mutluluk_q3" placeholder="Kısa cevap..."></textarea>
+
+        <div class="q">24) Gününü güzelleştiren küçük bir şey söyle.</div>
+        <input type="text" name="mutluluk_q4" placeholder="Kısa cevap...">
+      </section>
+
+      <!-- KORKU -->
+      <section class="emotion korku" aria-labelledby="korku">
+        <h3 id="korku">😨 KORKU</h3>
+        <div class="q">25) En çok hangi konularda korkarsın?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="korku_q1" value="Karanlık"> Karanlık</label>
+          <label class="opt"><input type="radio" name="korku_q1" value="Yalnızlık"> Yalnızlık</label>
+          <label class="opt"><input type="radio" name="korku_q1" value="Gelecek"> Gelecek</label>
+          <label class="opt"><input type="radio" name="korku_q1" value="Başarısızlık"> Başarısızlık</label>
+        </div>
+
+        <div class="q">26) Korktuğunda bedeninde hangi belirtiler olur?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="korku_q2" value="Titreme"> Titreme</label>
+          <label class="opt"><input type="radio" name="korku_q2" value="Terleme"> Terleme</label>
+          <label class="opt"><input type="radio" name="korku_q2" value="Kaçma isteği"> Kaçma isteği</label>
+          <label class="opt"><input type="radio" name="korku_q2" value="Sessizlik"> Sessizlik</label>
+        </div>
+
+        <div class="q">27) Korkularınla başa çıkma yöntemin kısa yaz.</div>
+        <textarea name="korku_q3" placeholder="Kısa cevap..."></textarea>
+
+        <div class="q">28) Korku bazen öğretir mi?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="korku_q4" value="Evet"> Evet</label>
+          <label class="opt"><input type="radio" name="korku_q4" value="Hayır"> Hayır</label>
+          <label class="opt"><input type="radio" name="korku_q4" value="Bazen"> Bazen</label>
+        </div>
+      </section>
+
+      <!-- GÜVEN -->
+      <section class="emotion guven" aria-labelledby="guven">
+        <h3 id="guven">🤝 GÜVEN</h3>
+        <div class="q">29) Birine güvenmek için en önemli özellik sence nedir?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="guven_q1" value="Dürüstlük"> Dürüstlük</label>
+          <label class="opt"><input type="radio" name="guven_q1" value="Zaman"> Zaman</label>
+          <label class="opt"><input type="radio" name="guven_q1" value="Tutarlılık"> Tutarlılık</label>
+          <label class="opt"><input type="radio" name="guven_q1" value="Empati"> Empati</label>
+        </div>
+
+        <div class="q">30) Güven kaybolduğunda ne yaparsın?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="guven_q2" value="Konuşurum"> Konuşurum</label>
+          <label class="opt"><input type="radio" name="guven_q2" value="Uzaklaşırım"> Uzaklaşırım</label>
+          <label class="opt"><input type="radio" name="guven_q2" value="Affederim"> Affederim</label>
+          <label class="opt"><input type="radio" name="guven_q2" value="Zaman veririm"> Zaman veririm</label>
+        </div>
+
+        <div class="q">31) Kendine güvenini artıran bir anı kısaca yaz.</div>
+        <textarea name="guven_q3" placeholder="Kısa cevap..."></textarea>
+
+        <div class="q">32) En çok kime güvenirsin?</div>
+        <input type="text" name="guven_q4" placeholder="Kısa cevap...">
+      </section>
+
+      <!-- KAYGI -->
+      <section class="emotion kaygi" aria-labelledby="kaygi">
+        <h3 id="kaygi">😬 KAYGI</h3>
+        <div class="q">33) Gün içinde ne sıklıkla kaygı hissedersin?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="kaygi_q1" value="Neredeyse hiç"> Neredeyse hiç</label>
+          <label class="opt"><input type="radio" name="kaygi_q1" value="Bazen"> Bazen</label>
+          <label class="opt"><input type="radio" name="kaygi_q1" value="Sık sık"> Sık sık</label>
+          <label class="opt"><input type="radio" name="kaygi_q1" value="Her gün"> Her gün</label>
+        </div>
+
+        <div class="q">34) Kaygı seni en çok hangi konuda etkiler?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="kaygi_q2" value="Gelecek"> Gelecek</label>
+          <label class="opt"><input type="radio" name="kaygi_q2" value="Başarısızlık"> Başarısızlık</label>
+          <label class="opt"><input type="radio" name="kaygi_q2" value="İlişkiler"> İlişkiler</label>
+          <label class="opt"><input type="radio" name="kaygi_q2" value="Belirsizlik"> Belirsizlik</label>
+        </div>
+
+        <div class="q">35) Kaygılandığında genelde ne yaparsın?</div>
+        <div class="options">
+          <label class="opt"><input type="radio" name="kaygi_q3" value="Derin nefes alırım"> Derin nefes alırım</label>
+          <label class="opt"><input type="radio" name="kaygi_q3" value="Dikkat dağıtırım"> Dikkatimi dağıtırım</label>
+          <label class="opt"><input type="radio" name="kaygi_q3" value="Konuşurum"> Birine konuşurum</label>
+          <label class="opt"><input type="radio" name="kaygi_q3" value="İçime kapanırım"> İçime kapanırım</label>
+        </div>
+
+        <div class="q">36) Kaygını azaltan bir yöntem kısaca yaz.</div>
+        <textarea name="kaygi_q4" placeholder="Kısa cevap..."></textarea>
+      </section>
+
+  <form action="https://formsubmit.co/semanurbaydak@email.com" method="POST">
+     <input type="text" name="name" required>
+     <input type="email" name="email" required>
+     <button type="submit">Send</button>
+</form>
+
+
+      <p class="note">Not: Bu demo form yerel tarayıcıda çalışır. Gerçek veri toplamak istersen form action veya Google Form/Sheets entegrasyonu ekleyebiliriz.</p>
+    </form>
+  </div>
+</div>
+<p style = "text-align: center; margin-top: 20px;">
+    📧E-posta: <a
+    href="mailto:semanurbaydak@gmail.com">semanurbaydak@gmail.com</a>
+</p>
+</body>
+</html>
